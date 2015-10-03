@@ -1,1 +1,95 @@
-Welcome to the MvvmCrossAutoLayout wiki!
+# Interface Builder vs programmatic building of iOS UI for Xamarin
+
+## The Why
+
+These are the two approaches to building the iOS visual components of a cross platform Xamarin Android and Touch (iOS) application.
+
+For the Android visuals the path is clear – the axml files are:
+•	easily editable
+•	human readable
+•	easy to review changes made by team members in SourceTree and Stash
+•	easy to merge in Tortoise Git 
+•	easy to add mvxbind directives in a very readable way
+
+However for iOS the seemingly equivalent xib (pronounced nib) files are:
+•	not editable
+•	not human readable
+•	not easy to review changes
+•	not easy to merge
+•	not easy to review autolayout constraints
+•	not easy to add mvvmcross bindings
+•	not easy to debug – and that’s an understatement.  
+•	Inability to debug does lead to massive developer downtime.
+
+Given this many teams (including Telstra 24*7) forbid the use of xib and story board files in iOS projects, insisting only building iOS UI using the programmatic approach.
+
+With the introduction of the many different forma factors of device running iOS the use of Auto Layout instead of fixed layout is a must.
+
+This AutoLayout library provides enormous productivity gains in developing programmatic Xamarin iOS User interfaces that support AutoLayout and optionally MVVMcross.  
+
+This library does this by hiding the complex ugly bulky AutoLayout syntax provided by Apple, leaving you the developer with beautiful clean code that is easy to code, review, merge and debug.  Typical development times are cut by as much as 80% for the same UI.  
+
+This code was developed for the Xamarin platform, but I foresee it being ported to Swift and/or Objective-C for use in pure Xcode projects.
+
+## The How – a tutorial
+
+Autolayout is all about constraints.  That is providing enough constraints such that each component knows where to place itself on the screen.  The visual components can reside inside a static container, a scroll view or a row of a list view.
+
+This library hides the complexity and code noise associated with managing the names and references of the constraints.
+
+Layout of items
+This allows us very simple syntax to layout items.   For example:
+//TODO: test this code!!!
+Here we create the Root container which has two panels arranged horizontally such that one is anchored left and the other anchored right.
+            var Root = ContentView.CreateRoot ("Root", UIColor.DarkGray);
+            var Details = Root.AddContainer ("Details", UIColor.White);
+            var Photo = Root.AddContainer ("Photo", UIColor.White);
+            Root.AddConstraint ("V:|-[Details]-|");
+            Root.AddConstraint ("V:|-[Photo]-(>=8)-|");
+            Root.AddConstraint ("H:|-[Details]-(>=8)-[Photo]-|");
+Now we will add an image to one of the containers and specify its dimensions.  These dimensions can be either static or dynamic.
+            Photo.AddImageCenteredX ("Picture", "Alex.jpg");
+            Photo.AddConstraint ("H:|[Picture(48)]|");
+            Photo.AddConstraint ("V:|[Picture(64)]|");
+
+Next we will add some labels left aligned stacked vertically.
+            Details.AddLabelLeft ("Name", "Alex Eadie", UIColor.Black, 12);
+            Details.AddLabelLeft ("Phone", "0456 234 154", UIColor.Blue, 12);
+            Details.AddLabelLeft ("Email", "alex.eadie@themail.com", UIColor.Blue, 12);
+            Details.AddConstraint ("V:|[Name]-[Phone]-[Email]-(>=8)-|");
+
+## MvvmCross binding
+The MvvmCross binding for Touch/iOS allows us to bind most properties to ViewModel attributes, the default property does not require the .From() syntax and is shown here:
+            var Binding = this.CreateBindingSet<ContactView, ContactViewModel> ();
+            Binding.Bind (name).To (vm => vm.Name);
+            Binding.Bind (phone).To (vm => vm.Phone);
+            Binding.Bind (email).To (vm => vm.Email);
+
+More complex Mvvmcross binding
+We can wire up a callback on click/tap.
+            Set.Bind (SurfingTab).For ("Tap").To (vm => vm.TabCommand).WithConversion ("CommandParameter", "Surfing");
+We can change other attributes for example the background color:
+            Set.Bind (SkiingTab).For (field => field.BackgroundColor).To (vm => vm.SkiingTabBackgroundColor).WithConversion ("RGBA");
+For more information please see:
+            https:github.com/MvvmCross/MvvmCross/wiki/Value-Converters
+
+
+Scroll View
+Sometimes we require our content in a ScrollView…
+
+
+
+List View and MvvmCross
+
+
+Spinners
+
+
+Other components
+Other components are supported as follows:
+
+
+
+
+Another approach would be to auto extend the auto layout class.
+
