@@ -50,11 +50,13 @@ Here we create the Root container which has two panels arranged horizontally suc
     Root.AddConstraint ("H:|-[Details]-(>=8)-[Photo]-|");`
 
 Now we will add an image to one of the containers and specify its dimensions.  These dimensions can be either static or dynamic.
-          `  Photo.AddImageCenteredX ("Picture", "Alex.jpg");`
-            `Photo.AddConstraint ("H:|[Picture(48)]|");`
-            `Photo.AddConstraint ("V:|[Picture(64)]|");`
+
+            Photo.AddImageCenteredX ("Picture", "Alex.jpg");`
+            Photo.AddConstraint ("H:|[Picture(48)]|");`
+            Photo.AddConstraint ("V:|[Picture(64)]|");`
 
 Next we will add some labels left aligned stacked vertically.
+
             Details.AddLabelLeft ("Name", "Alex Eadie", UIColor.Black, 12);
             Details.AddLabelLeft ("Phone", "0456 234 154", UIColor.Blue, 12);
             Details.AddLabelLeft ("Email", "alex.eadie@themail.com", UIColor.Blue, 12);
@@ -69,11 +71,15 @@ The MvvmCross binding for Touch/iOS allows us to bind most properties to ViewMod
 
 More complex Mvvmcross binding
 We can wire up a callback on click/tap.
+
             Set.Bind (SurfingTab).For ("Tap").To (vm => vm.TabCommand).WithConversion ("CommandParameter", "Surfing");
+
 We can change other attributes for example the background color:
+
             Set.Bind (SkiingTab).For (field => field.BackgroundColor).To (vm => vm.SkiingTabBackgroundColor).WithConversion ("RGBA");
+
 For more information please see:
-            https:github.com/MvvmCross/MvvmCross/wiki/Value-Converters
+            [https:github.com/MvvmCross/MvvmCross/wiki/Value-Converters](https:github.com/MvvmCross/MvvmCross/wiki/Value-Converters)
 
 
 Scroll View
