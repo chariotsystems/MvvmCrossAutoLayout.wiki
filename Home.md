@@ -42,44 +42,45 @@ This allows us very simple syntax to layout items.   For example:
 //TODO: test this code!!!
 Here we create the Root container which has two panels arranged horizontally such that one is anchored left and the other anchored right.
 
-            var Root = ContentView.CreateRoot ("Root", UIColor.DarkGray);`
-            var Details = Root.AddContainer ("Details", UIColor.White);`
-            var Photo = Root.AddContainer ("Photo", UIColor.White);`
-            Root.AddConstraint ("V:|-[Details]-|");`
-            Root.AddConstraint ("V:|-[Photo]-(>=8)-|");`
-            Root.AddConstraint ("H:|-[Details]-(>=8)-[Photo]-|");`
+        var Root = ContentView.CreateRoot ("Root", UIColor.DarkGray);`
+        var Details = Root.AddContainer ("Details", UIColor.White);`
+        var Photo = Root.AddContainer ("Photo", UIColor.White);`
+        Root.AddConstraint ("V:|-[Details]-|");`
+        Root.AddConstraint ("V:|-[Photo]-(>=8)-|");`
+        Root.AddConstraint ("H:|-[Details]-(>=8)-[Photo]-|");`
 
 Now we will add an image to one of the containers and specify its dimensions.  These dimensions can be either static or dynamic.
 
-            Photo.AddImageCenteredX ("Picture", "Alex.jpg");`
-            Photo.AddConstraint ("H:|[Picture(48)]|");`
-            Photo.AddConstraint ("V:|[Picture(64)]|");`
+        Photo.AddImageCenteredX ("Picture", "Alex.jpg");`
+        Photo.AddConstraint ("H:|[Picture(48)]|");`
+        Photo.AddConstraint ("V:|[Picture(64)]|");`
 
 Next we will add some labels left aligned stacked vertically.
 
-            Details.AddLabelLeft ("Name", "Alex Eadie", UIColor.Black, 12);
-            Details.AddLabelLeft ("Phone", "0456 234 154", UIColor.Blue, 12);
-            Details.AddLabelLeft ("Email", "alex.eadie@themail.com", UIColor.Blue, 12);
-            Details.AddConstraint ("V:|[Name]-[Phone]-[Email]-(>=8)-|");
+        Details.AddLabelLeft ("Name", "Alex Eadie", UIColor.Black, 12);
+        Details.AddLabelLeft ("Phone", "0456 234 154", UIColor.Blue, 12);
+        Details.AddLabelLeft ("Email", "alex.eadie@themail.com", UIColor.Blue, 12);
+        Details.AddConstraint ("V:|[Name]-[Phone]-[Email]-(>=8)-|");
 
 ## MvvmCross binding
 The MvvmCross binding for Touch/iOS allows us to bind most properties to ViewModel attributes, the default property does not require the .From() syntax and is shown here:
-            var Binding = this.CreateBindingSet<ContactView, ContactViewModel> ();
-            Binding.Bind (name).To (vm => vm.Name);
-            Binding.Bind (phone).To (vm => vm.Phone);
-            Binding.Bind (email).To (vm => vm.Email);
+
+        var Binding = this.CreateBindingSet<ContactView, ContactViewModel> ();
+        Binding.Bind (name).To (vm => vm.Name);
+        Binding.Bind (phone).To (vm => vm.Phone);
+        Binding.Bind (email).To (vm => vm.Email);
 
 More complex Mvvmcross binding
 We can wire up a callback on click/tap.
 
-            Set.Bind (SurfingTab).For ("Tap").To (vm => vm.TabCommand).WithConversion ("CommandParameter", "Surfing");
+        Set.Bind (SurfingTab).For ("Tap").To (vm => vm.TabCommand).WithConversion ("CommandParameter", "Surfing");
 
 We can change other attributes for example the background color:
 
-            Set.Bind (SkiingTab).For (field => field.BackgroundColor).To (vm => vm.SkiingTabBackgroundColor).WithConversion ("RGBA");
+        Set.Bind (SkiingTab).For (field => field.BackgroundColor).To (vm => vm.SkiingTabBackgroundColor).WithConversion ("RGBA");
 
 For more information please see:
-            [https:github.com/MvvmCross/MvvmCross/wiki/Value-Converters](https:github.com/MvvmCross/MvvmCross/wiki/Value-Converters)
+        [https:github.com/MvvmCross/MvvmCross/wiki/Value-Converters](https:github.com/MvvmCross/MvvmCross/wiki/Value-Converters)
 
 
 Scroll View
