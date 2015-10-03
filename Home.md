@@ -41,12 +41,14 @@ This library hides the complexity and code noise associated with managing the na
 This allows us very simple syntax to layout items.   For example:
 //TODO: test this code!!!
 Here we create the Root container which has two panels arranged horizontally such that one is anchored left and the other anchored right.
+
     var Root = ContentView.CreateRoot ("Root", UIColor.DarkGray);`
     var Details = Root.AddContainer ("Details", UIColor.White);`
     var Photo = Root.AddContainer ("Photo", UIColor.White);`
     Root.AddConstraint ("V:|-[Details]-|");`
     Root.AddConstraint ("V:|-[Photo]-(>=8)-|");`
     Root.AddConstraint ("H:|-[Details]-(>=8)-[Photo]-|");`
+
 Now we will add an image to one of the containers and specify its dimensions.  These dimensions can be either static or dynamic.
           `  Photo.AddImageCenteredX ("Picture", "Alex.jpg");`
             `Photo.AddConstraint ("H:|[Picture(48)]|");`
