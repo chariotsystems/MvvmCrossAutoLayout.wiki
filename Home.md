@@ -1,5 +1,15 @@
 # Interface Builder vs programmatic building of iOS UI for Xamarin
 
+## The Taster
+Wouldn’t it be nice if you could auto layout an iOS app just like this?
+
+            var Details = ProfileBorder.AddContainer ("Details", UIColor.White);
+            var Photo = ProfileBorder.AddContainer ("Photo", UIColor.White);
+            ProfileBorder.AddConstraint ("V:|-[Details]-|");
+            ProfileBorder.AddConstraint ("V:|-[Photo]-(>=8)-|");
+            ProfileBorder.AddConstraint ("H:|-[Details]-(>=8)-[Photo]-|");  
+
+No clutter - just the views and the constraints
 ## The Why
 
 These are the two approaches to building the iOS visual components of a cross platform Xamarin Android and Touch (iOS) application.
@@ -124,4 +134,3 @@ https://developer.apple.com/videos/wwdc/2015/?id=218
 WWDC 2015 - Mysteries of Auto Layout, Part 2
 
 https://developer.apple.com/videos/wwdc/2015/?id=219
-
