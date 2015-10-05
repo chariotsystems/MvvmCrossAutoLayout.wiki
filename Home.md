@@ -37,12 +37,14 @@ Autolayout is all about constraints.  That is providing enough constraints such 
 
 This library hides the complexity and code noise associated with managing the names and references of the constraints.
 
+
+
 ## Layout of items
-This allows us very simple syntax to layout items.   For example:
-//TODO: test this code!!!
+This allows us very simple syntax to layout items.   
+
 Here we create the Root container which has two panels arranged horizontally such that one is anchored left and the other anchored right.
 
-        var Root = ContentView.CreateRoot ("Root", UIColor.DarkGray);`
+        var Root = AutoLayoutContentView.CreateRoot ("Root", UIColor.DarkGray, "Helvetica-Bold");`
         var Details = Root.AddContainer ("Details", UIColor.White);`
         var Photo = Root.AddContainer ("Photo", UIColor.White);`
         Root.AddConstraint ("V:|-[Details]-|");`
@@ -101,4 +103,10 @@ Other components are supported as follows:
 
 
 Another approach would be to auto extend the auto layout class.
+
+# Further Reading
+The Reader should be aware of the Apple documentation
+[https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/AutolayoutPG/VisualFormatLanguage.html](https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/AutolayoutPG/VisualFormatLanguage.html)
+
+Good idea to watch the WWDC AutoLayout Videos:
 
