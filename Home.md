@@ -64,6 +64,18 @@ Next we will add some labels left aligned stacked vertically.
         Details.AddLabelLeft ("Email", "alex.eadie@themail.com", UIColor.Blue, 12);
         Details.AddConstraint ("V:|[Name]-[Phone]-[Email]-(>=8)-|");
 
+## Scroll Views
+This is easy
+	var Root = AutoLayoutContentView.CreateRoot ("Root", UIColor.DarkGray, "Helvetica-Bold");
+	var ScrollView = Root.AddScrollView ("ScrollView", UIColor.DarkGray);
+	var button1 = ScrollView.AddButton ("Button1", "Simple Example", 
+                                            UIColor.Green, UIColor.White, 6);
+        ScrollView.AddConstraint ("V:|[Button1]-(>=8)-|");
+	ScrollView.AddConstraint ("H:|-4-[Button1]-(>=8)-|");
+
+## List View 
+This is supported - please see the ListExampleView.
+
 ## MvvmCross binding
 The MvvmCross binding for Touch/iOS allows us to bind most properties to ViewModel attributes, the default property does not require the .From() syntax and is shown here:
 
@@ -72,7 +84,7 @@ The MvvmCross binding for Touch/iOS allows us to bind most properties to ViewMod
         Binding.Bind (phone).To (vm => vm.Phone);
         Binding.Bind (email).To (vm => vm.Email);
 
-More complex Mvvmcross binding
+## More complex Mvvmcross binding
 We can wire up a callback on click/tap.
 
         Set.Bind (SurfingTab).For ("Tap").To (vm => vm.TabCommand).WithConversion ("CommandParameter", "Surfing");
@@ -81,28 +93,6 @@ We can change other attributes for example the background color:
 
         Set.Bind (SkiingTab).For (field => field.BackgroundColor).To (vm => vm.SkiingTabBackgroundColor).WithConversion ("RGBA");
 
-For more information please see:
-        [https:github.com/MvvmCross/MvvmCross/wiki/Value-Converters](https:github.com/MvvmCross/MvvmCross/wiki/Value-Converters)
-
-
-Scroll View
-Sometimes we require our content in a ScrollView…
-
-
-
-List View and MvvmCross
-
-
-Spinners
-
-
-Other components
-Other components are supported as follows:
-
-
-
-
-Another approach would be to auto extend the auto layout class.
 
 # Further Reading
 The Reader should be aware of the Apple documentation
@@ -133,5 +123,4 @@ https://developer.apple.com/videos/wwdc/2015/?id=218
 WWDC 2015 - Mysteries of Auto Layout, Part 2
 
 https://developer.apple.com/videos/wwdc/2015/?id=219
-
 
