@@ -110,30 +110,31 @@ The Reader should be aware of the Apple documentation
 
 # Good idea to watch the WWDC AutoLayout Videos:
 
-## WWDC 2013 Session 232 Auto Layout by Example
+ WWDC 2013 Session 232 Auto Layout by Example
 
 https://www.youtube.com/watch?v=z0oA4ryCvHU
 
 WWDC 2013 Session 228 Best Practices for Mastering Auto Layout
+
 https://www.youtube.com/watch?v=T-jnFTBZM2g
 
-## WWDC 2013 Session 202 Introduction to Auto Layout for iOS and OS X
+WWDC 2013 Session 202 Introduction to Auto Layout for iOS and OS X
 
 https://www.youtube.com/watch?v=efAV8xnH864
 
-## Tyler Fox - Adaptive Auto Layout
+Tyler Fox - Adaptive Auto Layout
 
 https://www.youtube.com/watch?v=taWaW2GzfCI
 
-## WWDC 2015 - Mysteries of Auto Layout, Part 1
+WWDC 2015 - Mysteries of Auto Layout, Part 1
 
 https://developer.apple.com/videos/wwdc/2015/?id=218
 
-## WWDC 2015 - Mysteries of Auto Layout, Part 2
+WWDC 2015 - Mysteries of Auto Layout, Part 2
 
 https://developer.apple.com/videos/wwdc/2015/?id=219
 
-## Creating UI views programatically with auto layout
+Creating UI views programatically with auto layout
 
 http://matthewmorey.com/creating-uiviews-programmatically-with-auto-layout/
 
