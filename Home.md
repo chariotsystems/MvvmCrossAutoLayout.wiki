@@ -134,7 +134,4 @@ WWDC 2015 - Mysteries of Auto Layout, Part 2
 
 https://developer.apple.com/videos/wwdc/2015/?id=219
 
-Creating UI views programatically with auto layout
-
-http://matthewmorey.com/creating-uiviews-programmatically-with-auto-layout/
 
