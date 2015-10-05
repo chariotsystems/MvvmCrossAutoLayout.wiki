@@ -136,5 +136,4 @@ WWDC 2015 - Mysteries of Auto Layout, Part 2
 https://developer.apple.com/videos/wwdc/2015/?id=219
 
 
-Contact Me:
-laptop.eadie@gmail.com
+
