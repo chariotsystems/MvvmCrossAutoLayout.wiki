@@ -66,12 +66,12 @@ Next we will add some labels left aligned stacked vertically.
 
 ## Scroll Views
 This is easy
-	var Root = AutoLayoutContentView.CreateRoot ("Root", UIColor.DarkGray, "Helvetica-Bold");
-	var ScrollView = Root.AddScrollView ("ScrollView", UIColor.DarkGray);
-	var button1 = ScrollView.AddButton ("Button1", "Simple Example", 
-                                            UIColor.Green, UIColor.White, 6);
+        var Root = AutoLayoutContentView.CreateRoot ("Root", UIColor.DarkGray, "Helvetica-Bold");
+        var ScrollView = Root.AddScrollView ("ScrollView", UIColor.DarkGray);
+        var button1 = ScrollView.AddButton ("Button1", "Simple Example", 
+                                            UIColor.Green, UIColor.White, 6);  
         ScrollView.AddConstraint ("V:|[Button1]-(>=8)-|");
-	ScrollView.AddConstraint ("H:|-4-[Button1]-(>=8)-|");
+        ScrollView.AddConstraint ("H:|-4-[Button1]-(>=8)-|");
 
 ## List View 
 This is supported - please see the ListExampleView.
