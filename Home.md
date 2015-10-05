@@ -110,7 +110,7 @@ The Reader should be aware of the Apple documentation
 
 Good idea to watch the WWDC AutoLayout Videos:
 
-**WWDC 2013 Session 232 Auto Layout by Exampl**e
+**WWDC 2013 Session 232 Auto Layout by Example
 
 https://www.youtube.com/watch?v=z0oA4ryCvHU
 
