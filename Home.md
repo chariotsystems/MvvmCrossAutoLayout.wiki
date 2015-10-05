@@ -108,7 +108,7 @@ Another approach would be to auto extend the auto layout class.
 The Reader should be aware of the Apple documentation
 [https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/AutolayoutPG/VisualFormatLanguage.html](https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/AutolayoutPG/VisualFormatLanguage.html)
 
-# Good idea to watch the WWDC AutoLayout Videos:
+Good idea to watch the WWDC AutoLayout Videos:
 
  WWDC 2013 Session 232 Auto Layout by Example
 
